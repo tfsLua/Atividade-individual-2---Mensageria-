@@ -1,0 +1,15 @@
+services:
+  elasticmq:
+    image: softwaremill/elasticmq-native:1.6.15
+    container_name: atividade-elasticmq
+    ports:
+      - "9324:9324"
+      - "9325:9325"
+    volumes:
+      - ./elasticmq.conf:/opt/elasticmq.conf:ro
+    command: ["-Dconfig.file=/opt/elasticmq.conf"]
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:9324/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
